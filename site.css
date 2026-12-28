@@ -1,0 +1,40 @@
+:root { --green: #275d38; --rule: #d9dedb; --muted: #5c6660; }
+
+main.content { max-width: 960px; margin-inline: auto; }
+#title-block-header { margin-block: 1.5rem 1.25rem; }
+#title-block-header .title { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 700; }
+#title-block-header .subtitle { color: var(--muted); }
+main a { color: var(--green); }
+
+.course-info { border-block: 1px solid var(--rule); padding-block: 1rem; }
+.course-info p { margin: 0 0 0.35rem; }
+.course-info p:last-child { margin: 0; }
+
+main h2 { margin-top: 2rem; border-bottom: 0; }
+
+.lectures { width: 100%; border-collapse: collapse; }
+.lectures th { color: var(--muted); font-weight: 600; font-size: 0.875rem; text-align: left; }
+.lectures th, .lectures td { padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--rule); }
+.lectures td:not(.topic) { white-space: nowrap; }
+.lectures .num { font-weight: 700; }
+.lectures .topic { width: 100%; }
+.lectures .date, .lectures .pending { color: var(--muted); }
+
+.credit { margin-top: 2rem; color: var(--muted); font-size: 0.875rem; }
+
+/* Phones: topic on its own line, with the three links underneath */
+@media (max-width: 640px) {
+  .lectures thead { display: none; }
+  .lectures tr {
+    display: grid;
+    grid-template-columns: 2rem auto auto 1fr;
+    column-gap: 1.25rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lectures td { border: 0; padding: 0; }
+  .lectures .num { grid-row: 1 / 4; }
+  .lectures .topic { grid-column: 2 / -1; grid-row: 1; font-weight: 600; width: auto; }
+  .lectures .date { grid-column: 2 / -1; grid-row: 2; font-size: 0.875rem; }
+  .lectures td:nth-child(n + 4) { padding-block: 0.6rem; }
+}

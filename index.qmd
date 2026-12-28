@@ -1,64 +1,80 @@
 ---
-title: CHE 318 Mass Transfer
-format: html
-toc: false
+title: "CHE 318: Mass Transfer"
+pagetitle: "CHE 318 Mass Transfer"
+subtitle: "University of Alberta · Winter 2027"
+format:
+  html:
+    toc: false
+    code-tools: false
+    css: site.css
+    page-layout: full
 ---
 
-## Course Information
+::: {.course-info}
+**Instructor:** Zhiwei Peng
 
-- **Course Number**: CHE 318
-- **Instructor**: Dr. Tian Tian
-- **Semester**: Winter 2026
-- **Office**: **DICE 12-245**
-- **Office Hour**: Wednesday 11:15 - 12: 15
+**Office hours:** to be announced
 
-## Course Description
+**Syllabus:** to be posted
 
-Mass transfer fundamentals with emphasis on diffusion, convection, theories of molecular diffusion coefficients, phase equilibria,
-and applications to separations and
-reactor/transport problems. 
+**Textbook:** C. J. Geankoplis, *Transport Processes and Separation Process Principles*, 4th ed.
+([online access](https://search.library.ualberta.ca/view/action/uresolver.do?operation=resolveService&package_service_id=12962289870009116&institutionId=9116&customerId=9115&VE=true), U of A login)
 
-Topics include:
+**[Interactive demos](scripts.qmd)**
+:::
 
-1) molecular diffusion and convection
-2) theoretical background of mass transfer coefficients
-3) interphase mass transfer, boundary layers
-4) analogies with
-heat/momentum transfer
-5) introductory design calculations for
-separation processes.
+## Lectures
 
-## Textbook
+```{python}
+#| echo: false
+#| output: asis
 
-The concepts, symbols and examples in this course are adapted from:
+# One row per lecture, read from the front matter of lectures/Lxx/index.qmd.
+# Live notes: save the file as lectures/Lxx/live-notes.pdf and its link appears.
+from datetime import date
+from html import escape
+from pathlib import Path
 
-- **C. J. Geankoplis** _Transport Processes and Separation Process Principles_
-4th Ed, Prentice Hall PTR
+import yaml
 
-<img src="https://learning.oreilly.com/covers/urn:orm:book:013101367X/400w/"
-     alt="Geankoplis textbook cover"
-     width="240">
-
-- 📘 Free online access: [link (requires UofA login)](https://search.library.ualberta.ca/view/action/uresolver.do?operation=resolveService&package_service_id=12962289870009116&institutionId=9116&customerId=9115&VE=true)
-- All chapter, figure and table numbers in lecture notes refer to the **4th ed** of the Geankoplis book.
+TERM_START = date(2027, 1, 1)  # earlier dates are left over from a past term
 
 
-## Lecture Notes
-
-Thanks to recent developments in scientific typesetting and
-interactive computing enabled by tools such as
-[**Quarto**](https://quarto.org) and
-[**Marimo**](https://docs.marimo.io), the course materials are
-presented in different ways. You can view the course notes in the following ways:
-
-- Directly browsing the webpage of individual lectures
-- Open the slide presentations for lectures (powered by `reveal.js`)
-
-In either way we have included interactive demonstrations of some
-numerical solution to a few key problems, and we hope you enjoy
-reading and interacting with the course materials!
-
-📙**Access all lectures here:**  
-[Lecture notes and slides](lectures/)
+def link(url, text, label):
+    return f'<a href="{url}" aria-label="{text}, {label}">{text}</a>'
 
 
+rows = []
+for source in sorted(Path("lectures").glob("L*/index.qmd")):
+    folder = source.parent
+    meta = yaml.safe_load(source.read_text(encoding="utf-8").split("---")[1])
+    day = date.fromisoformat(str(meta["date"]))
+    when = f"{day:%b} {day.day}" if day >= TERM_START else "Date TBA"
+    number = meta["title"].split("Lecture")[-1].strip().lstrip("0")
+    label = f"Lecture {number}"
+    topic = escape(meta["subtitle"].replace(" -- ", ": "))
+    live = folder / "live-notes.pdf"
+    live_cell = (
+        link(live.as_posix(), "Live notes", label)
+        if live.exists()
+        else '<span class="pending">After class</span>'
+    )
+    rows.append(
+        f'<tr><td class="num">{escape(number)}</td><td class="date">{when}</td>'
+        f'<td class="topic">{topic}</td>'
+        f'<td>{link(f"{folder.as_posix()}/slides.html", "Slides", label)}</td>'
+        f'<td>{link(f"{folder.as_posix()}/{folder.name}.pdf", "PDF", label)}</td>'
+        f"<td>{live_cell}</td></tr>"
+    )
+
+print("```{=html}")
+print('<table class="lectures"><thead><tr><th>#</th><th>Date</th><th>Topic</th>')
+print("<th>Slides</th><th>PDF</th><th>Live notes</th></tr></thead><tbody>")
+print("\n".join(rows))
+print("</tbody></table>")
+print("```")
+```
+
+::: {.credit}
+Course materials adapted from [Dr. Tian Tian's CHE 318 notes](https://tiangroup-uofa.github.io/che318-mass-transfer/) (Winter 2026).
+:::

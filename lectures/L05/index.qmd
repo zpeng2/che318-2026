@@ -4,22 +4,11 @@ subtitle: "Diffusion in Liquid and Solid"
 author: "Dr. Tian Tian"
 date: "2026-01-14"
 format:
-  html: {}
   revealjs:
     output-file: slides.html
   pdf:
     output-file: L05.pdf
 ---
-
-::: {.content-visible when-format="html" unless-format="revealjs"}
-
-::: {.callout-note}
-- Slides 👉  [Open presentation🗒️](./slides.html)
-- PDF version of course note  👉 [Open in pdf](./L05.pdf)
-- Handwritten notes 👉 [Open in pdf](./public/L05_annotated.pdf)
-:::
-
-:::
 
 ## Recap
 
@@ -44,7 +33,7 @@ After this lecture, you will be able to:
 
 ## Diffusion in liquid
 
-Recall our general transport phenomena equation in [Lecture 1](../L01)
+Recall our general transport phenomena equation in [Lecture 1](../L01/slides.html)
 
 $$
 \text{[rate of transfer process]} = 
@@ -73,7 +62,7 @@ Unlike in gas, $D_{AB}\vert_{l}$ is usually dependent on the molar fraction of $
 
 The equimolar counter diffusion (EMCD) case in liquid also satisfies $N_A + N_B = 0$
 
-From notes in [Lecture 2](../L02), we can directly write the solution for $N_A$:
+From notes in [Lecture 2](../L02/slides.html), we can directly write the solution for $N_A$:
 
 $$
 N_A = \frac{D_{AB}}{z_2 - z_1} (c_{A1} - c_{A2})
@@ -404,7 +393,7 @@ $$
 
 ## General steps
 
-See [handwritten notes](./public/L05_annotated.pdf) for step-by-step solutions.
+See the live notes from class for step-by-step solutions.
 
 1. Draw the physical scheme
 2. Identify the diffusion case
