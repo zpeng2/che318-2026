@@ -32,6 +32,8 @@ jobs:
       - name: Setup quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
+          # Newer versions (1.11.10) fail on math that spans two lines in a list
+          version: 1.8.27
           tinytex: true
       - name: Install chromium in quarto
         run: |
