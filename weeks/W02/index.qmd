@@ -1,0 +1,27 @@
+---
+title: "CHE 318 Week 2"
+subtitle: "Diffusivity; diffusion in liquids and solids"
+author: "Zhiwei Peng"
+institute: "University of Alberta · Winter 2027"
+format:
+  revealjs:
+    output-file: slides.html
+  pdf:
+    output-file: W02.pdf
+    toc: true
+    toc-depth: 1
+---
+
+{{< include _L04.qmd >}}
+
+```{=latex}
+\clearpage
+```
+
+{{< include _L05.qmd >}}
+
+```{=latex}
+\clearpage
+```
+
+{{< include _L06.qmd >}}

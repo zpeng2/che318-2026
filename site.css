@@ -1,0 +1,41 @@
+:root { --green: #275d38; --rule: #d9dedb; --muted: #5c6660; }
+
+main.content { max-width: 960px; margin-inline: auto; }
+#title-block-header { margin-block: 1.5rem 1.25rem; }
+#title-block-header .title { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 700; }
+#title-block-header .subtitle { color: var(--muted); }
+main a { color: var(--green); }
+
+.course-info { border-block: 1px solid var(--rule); padding-block: 1rem; margin-bottom: 2rem; }
+.course-info p { margin: 0 0 0.35rem; }
+.course-info p:last-child { margin: 0; }
+
+#weeks > h2 { margin-top: 0; border-bottom: 0; }
+
+.weeks { width: 100%; border-collapse: collapse; }
+.weeks th { color: var(--muted); font-weight: 600; font-size: 0.875rem; text-align: left; }
+.weeks th, .weeks td { padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--rule); }
+.weeks td:not(.topic) { white-space: nowrap; }
+.weeks .num { font-weight: 700; }
+.weeks .topic { width: 100%; }
+.weeks .date, .weeks .pending { color: var(--muted); }
+
+.credit { margin-top: 2rem; color: var(--muted); font-size: 0.875rem; }
+
+/* Phones: topic on its own line, with the three links underneath */
+@media (max-width: 640px) {
+  .weeks thead { display: none; }
+  .weeks tr {
+    display: grid;
+    grid-template-columns: 4rem auto auto 1fr;
+    column-gap: 1rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .weeks td { border: 0; padding: 0; }
+  .weeks .num { grid-row: 1 / 4; }
+  .weeks .topic { grid-column: 2 / -1; grid-row: 1; font-weight: 600; width: auto; }
+  .weeks .date { grid-column: 2 / -1; grid-row: 2; font-size: 0.875rem; }
+  .weeks td:nth-child(n + 4) { padding-block: 0.6rem; }
+  .weeks td[colspan] { grid-column: 2 / -1; padding-bottom: 0; }
+}

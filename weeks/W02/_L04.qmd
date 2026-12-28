@@ -1,36 +1,15 @@
----
-title: "CHE 318 Lecture 04"
-subtitle: "Molecular Diffusivity: Theories and Measurement"
-author: "Dr. Tian Tian"
-date: "2026-01-12"
-format:
-  html: {}
-  revealjs:
-    output-file: slides.html
-  pdf:
-    output-file: L04.pdf
----
-
-::: {.content-visible when-format="html" unless-format="revealjs"}
-
-::: {.callout-note}
-- Slides 👉  [Open presentation🗒️](./slides.html)
-- PDF version of course note  👉 [Open in pdf](./L04.pdf)
-- Handwritten notes 👉 [Open in pdf](./public/L04_annotated.pdf)
-:::
-
-:::
+# Lecture 4: Molecular Diffusivity: Theories and Measurement
 
 ::: {.content-visible when-format="revealjs"}
 
 ::: {.callout-note}
 - **Course Website Updated!**
 
-[https://tiangroup-uofa.github.io/che318-mass-transfer/](https://tiangroup-uofa.github.io/che318-mass-transfer/)
+[https://zhiweipeng.com/che318/](https://zhiweipeng.com/che318/)
 
 <div style="width: 100%; text-align: center;">
   <img
-    src="https://quickchart.io/qr?text=https://tiangroup-uofa.github.io/che318-mass-transfer/&size=250"
+    src="./L04/site-qr.svg"
     alt="QR Code"
     style="width: 150px; height: 150px; display: block; margin: 0 auto;"
   />
@@ -77,12 +56,12 @@ N_A = \frac{ c_T D_{AB}}{(z_2 - z_1)}
 
 ## Convection-driven flux change
 
-![](./public/NA_comparison_plots.svg){#fig-na-comp width="100%"}
+![](./L04/NA_comparison_plots.svg){#fig-na-comp width="100%"}
 	
 
 :::
 
-::: {.content-visible when-format="html" unless-format="revealjs"}
+::: {.content-visible when-format="pdf"}
 
 ---
 
@@ -106,7 +85,7 @@ The ratio between total flux in general solution $N_A(\text{gen})$ and $N_A(\tex
   &= \frac{s}{\text{LM}(s-x_A)}
 \end{align}
 ```
-where $\text{LM}(u)$ is the log-mean function (similar treatment in [Lecture 2](../L02)), and $s = N_A / (N_A + N_B)$.
+where $\text{LM}(u)$ is the log-mean function (similar treatment in [Lecture 2](../W01/slides.html)), and $s = N_A / (N_A + N_B)$.
 
 There are several limiting cases. Let's assume $x_{A1} > x_{A2}$ for simplicity, and there is a real solution to the $N_A(\text{gen})$
 
@@ -142,7 +121,7 @@ There are several limiting cases. Let's assume $x_{A1} > x_{A2}$ for simplicity,
    
    The expression inside the logarithm is negative and we do not have a real solution to the general equation for $N_A$.
 	
-![Comparison between general solution and EMCD flux. **a**. Enhance flux via diffusion through stagnant B. **b** Reduced flux when $s=-1$. **c**. Enhanced counter flux case **d** Reduced counter flux case](./public/NA_comparison_plots.svg){#fig-na-comp width="100%"}
+![Comparison between general solution and EMCD flux. **a**. Enhance flux via diffusion through stagnant B. **b** Reduced flux when $s=-1$. **c**. Enhanced counter flux case **d** Reduced counter flux case](./L04/NA_comparison_plots.svg){#fig-na-comp width="100%"}
 	
 
 :::
@@ -204,7 +183,7 @@ assumptions are made:
 1. Interdiffusion between A and B are dominated by **collision** between molecules (low $p_T$ 👉 **only 2** molecules can collide at the same time)
 2. The molecules are rigid spheres having particle masses $m_A$, $m_B$ and diameters $d_A$ and $d_B$
 
-![Scheme of gas kinetic theory](./public/kinetic-theory-gas.png){width="80%"}
+![Scheme of gas kinetic theory](./L04/kinetic-theory-gas.png){width="80%"}
 
 
 ## Kinetic theory -- key results
@@ -271,7 +250,7 @@ We can now link $D_{AB}$ to microscopic properties!
 
 ::: {.column width="40%"}
 
-![Mass balance in gas kinetic theory](./public/kt-mass-balance.png){width="80%"}
+![Mass balance in gas kinetic theory](./L04/kt-mass-balance.png){width="80%"}
 :::
 
 :::
@@ -472,7 +451,7 @@ Question: calculate the diffusivity $D_{AB}$ for methan--ethan system at 313 K a
 
 The experimental value at this condition is $D_{AB}=1.84\times 10^{-5}\ \text{m}^2\cdot s^{-1}$. Compare the percent errors in both methods.
 
-::: {.content-visible when-format="html" unless-format="revealjs"}
+::: {.content-visible when-format="pdf"}
 
 ---
 
@@ -480,8 +459,7 @@ The experimental value at this condition is $D_{AB}=1.84\times 10^{-5}\ \text{m}
 
 ```{python}
 #| echo: false
-import marimo as mo
-
+#| output: asis
 def chapman(ma, mb, T, p, sig_a, sig_b, Omega):
     coeff = 1.8583e-7
     numerator = coeff * T ** 1.5
@@ -517,20 +495,13 @@ def calculate():
 
     v_real = 1.84e-5
 
-    output = mo.vstack([
-    mo.md(f"""**Chapman-Enskog Theory**:
-    
-    - Diffusivity (m^2/s) = {v_chap:.3e}
-    - Percentage error: {abs((v_chap - v_real) / v_real) * 100:.2f}%
-    """),
-    mo.md(f"""
-    **Fuller Method**:
-    
-    - Diffusivity (m^2/s) = {v_fuller:.3e}
-    - Percentage error: {abs((v_fuller - v_real) / v_real) * 100:.2f}%
-    """
-    )])
-    return output
+    for name, value in [("Chapman-Enskog theory", v_chap), ("Fuller method", v_fuller)]:
+        mantissa, exponent = f"{value:.3e}".split("e")
+        error = abs((value - v_real) / v_real) * 100
+        print(f"**{name}**:\n")
+        print(rf"- $D_{{AB}} = {mantissa} \times 10^{{{int(exponent)}}}\ \text{{m}}^2 \cdot \text{{s}}^{{-1}}$")
+        print(f"- Percentage error: {error:.2f}%\n")
+
 calculate()
 ```
 :::

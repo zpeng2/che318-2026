@@ -1,79 +1,27 @@
 project:
   type: website
   output-dir: _site
+  # Lectures still under lectures/ are not combined into weeks yet, so they are not published.
+  render:
+    - index.qmd
+    - scripts.qmd
+    - "weeks/*/index.qmd"
+  resources:
+    - "weeks/*/live-notes.pdf"
   preview:
     port: 7777
   post-render: 
     - _marimo_export.py
 
 website:
-  title: "CHE 318 Mass Transfer (UofA)"
-  page-navigation: true
-  back-to-top-navigation: true
+  title: "CHE 318"
+  site-url: https://zhiweipeng.com/che318
   navbar:
     left:
       - href: index.qmd
-        text: About Course
-      - href: syllabus/
-        text: Syllabus
-      - href: lectures/
-        text: Lectures
+        text: Course materials
       - href: scripts.qmd
-        text: Interactive Demos
-  
-  sidebar:
-    title: false
-    style: "docked"
-    search: true
-    background: "#f8f9fa"
-    id: get-started
-    contents:
-      - href: index.qmd
-        id: guide
-      - section: "Syllabus"
-        contents:
-          - syllabus/index.qmd
-      - section: "Lectures"
-        contents:
-          - lectures/L01/index.qmd
-          - lectures/L02/index.qmd
-          - lectures/L03/index.qmd
-          - lectures/L04/index.qmd
-          - lectures/L05/index.qmd
-          - lectures/L06/index.qmd
-          - lectures/L07/index.qmd
-          - lectures/L08/index.qmd
-          - lectures/L09/index.qmd
-          - lectures/L10/index.qmd
-          - lectures/L11/index.qmd
-          - lectures/L12/index.qmd
-          - lectures/L13/index.qmd
-          - lectures/L14/index.qmd
-          - lectures/L15/index.qmd
-          - lectures/L16/index.qmd
-          - lectures/L17/index.qmd
-          - lectures/L18/index.qmd
-          - lectures/L19/index.qmd
-          - lectures/L20/index.qmd
-          - lectures/L21/index.qmd
-          - lectures/L22/index.qmd
-          - lectures/L23/index.qmd
-          - lectures/L24/index.qmd
-          - lectures/L25/index.qmd
-          - lectures/L26/index.qmd
-          - lectures/L27/index.qmd
-          - lectures/L28/index.qmd
-          - lectures/L29/index.qmd
-          - lectures/L30/index.qmd
-          - lectures/L31/index.qmd
-          - lectures/L32/index.qmd
-          - lectures/L33/index.qmd
-          - lectures/L34/index.qmd
-          - lectures/L35/index.qmd
-      - section: "Interactive Demos"
-        contents:
-          - scripts.qmd
-
+        text: Interactive demos
 
 format:
   revealjs:
@@ -91,7 +39,7 @@ format:
     controls-layout: bottom-right
     incremental: false
     center: false
-    footer: <a href="./index.qmd">CHE 318 · Mass Transfer · WS 2026 ↰</a>
+    footer: <a href="/index.html">CHE 318 · Mass Transfer ↰</a>
     title-slide-attributes:
       data-background-color: "#efefef"
     number-sections: false

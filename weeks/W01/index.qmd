@@ -1,0 +1,27 @@
+---
+title: "CHE 318 Week 1"
+subtitle: "Fick's law and diffusion in gases"
+author: "Zhiwei Peng"
+institute: "University of Alberta · Winter 2027"
+format:
+  revealjs:
+    output-file: slides.html
+  pdf:
+    output-file: W01.pdf
+    toc: true
+    toc-depth: 1
+---
+
+{{< include _L01.qmd >}}
+
+```{=latex}
+\clearpage
+```
+
+{{< include _L02.qmd >}}
+
+```{=latex}
+\clearpage
+```
+
+{{< include _L03.qmd >}}

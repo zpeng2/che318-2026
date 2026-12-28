@@ -1,25 +1,4 @@
----
-title: "CHE 318 Lecture 05"
-subtitle: "Diffusion in Liquid and Solid"
-author: "Dr. Tian Tian"
-date: "2026-01-14"
-format:
-  html: {}
-  revealjs:
-    output-file: slides.html
-  pdf:
-    output-file: L05.pdf
----
-
-::: {.content-visible when-format="html" unless-format="revealjs"}
-
-::: {.callout-note}
-- Slides 👉  [Open presentation🗒️](./slides.html)
-- PDF version of course note  👉 [Open in pdf](./L05.pdf)
-- Handwritten notes 👉 [Open in pdf](./public/L05_annotated.pdf)
-:::
-
-:::
+# Lecture 5: Diffusion in Liquid and Solid
 
 ## Recap
 
@@ -44,7 +23,7 @@ After this lecture, you will be able to:
 
 ## Diffusion in liquid
 
-Recall our general transport phenomena equation in [Lecture 1](../L01)
+Recall our general transport phenomena equation in [Lecture 1](../W01/slides.html)
 
 $$
 \text{[rate of transfer process]} = 
@@ -58,7 +37,7 @@ Molecular density of liquid (_value_) is much higher than gas (_value_) !
 
   - Intermolecular interaction in liquid is dominating (in comparison, kinetic effect in gases)
   - $D_{AB}\vert_{l} \approx 10^{-5} D_{AB}\vert_{g}$
-  - $D_{AB}\vert_{l} \approx 10^{-12} \sim 10^{-10}\ \text{m}^2\cdot\text{s}^-1$
+  - $D_{AB}\vert_{l} \approx 0.5\times 10^{-9} \sim 5\times 10^{-9}\ \text{m}^2\cdot\text{s}^{-1}$
 
 ## Diffusion in liquid (2)
 
@@ -73,7 +52,7 @@ Unlike in gas, $D_{AB}\vert_{l}$ is usually dependent on the molar fraction of $
 
 The equimolar counter diffusion (EMCD) case in liquid also satisfies $N_A + N_B = 0$
 
-From notes in [Lecture 2](../L02), we can directly write the solution for $N_A$:
+From notes in [Lecture 2](../W01/slides.html), we can directly write the solution for $N_A$:
 
 $$
 N_A = \frac{D_{AB}}{z_2 - z_1} (c_{A1} - c_{A2})
@@ -157,7 +136,7 @@ N_A
 
 Experimentally measured $D_{AB}$ in liquid:
 
-![](./public/exp-liquid-diff.png){width="50%"}
+![](./L05/exp-liquid-diff.png){width="50%"}
 
 ---
 
@@ -272,7 +251,7 @@ $$
 - $O_2$ diffusion through plastic
 - $H_2O$ diffusion through paint
 
-![](./public/permeability-solid.png){.absolute bottom=100 right=100 width="50%"}
+![](./L05/permeability-solid.png){.absolute bottom=100 right=100 width="50%"}
 
 
 
@@ -361,7 +340,7 @@ Examples:
 - Brita water filter
 - Porous catalysts
 
-![](./public/solid-diff-porous.png){.absolute bottom=100 right=100 width="50%"}
+![](./L05/solid-diff-porous.png){.absolute bottom=100 right=100 width="50%"}
 
 ---
 
@@ -400,11 +379,11 @@ $$
 
 ---
 
-# Example Problems
+## Example Problems {.center}
 
 ## General steps
 
-See [handwritten notes](./public/L05_annotated.pdf) for step-by-step solutions.
+See the live notes from class for step-by-step solutions.
 
 1. Draw the physical scheme
 2. Identify the diffusion case
@@ -480,7 +459,3 @@ At $t=0$, the distance from the tube top to the liquid surface is $z_0 = 0.0388$
 - Compare diffusion in gas and in liquid
 - $D_{AB}\vert_{l} \ll D_{AB}\vert_{g} \\ D_{AB}\vert_{s}$
 - Theories for predicting diffusivity in liquid, and when to apply them
-
-
-
----

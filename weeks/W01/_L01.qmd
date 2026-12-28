@@ -1,25 +1,4 @@
----
-title: "CHE 318 Lecture 01"
-subtitle: "Introduction and Diffusion Laws"
-author: "Dr. Tian Tian"
-date: "2026-01-05"
-format:
-  html: {}
-  revealjs:
-    output-file: slides.html
-  pdf:
-    output-file: L01.pdf
----
-
-::: {.content-visible when-format="html" unless-format="revealjs"}
-
-::: {.callout-note}
-- Slides 👉  [Open presentation🗒️](./slides.html)
-- PDF version of course note  👉 [Open in pdf](./L01.pdf)
-- Handwritten notes 👉 [Open in pdf](./public/L01_annotated.pdf)
-:::
-
-:::
+# Lecture 1: Introduction and Diffusion Laws
 
 ## Land acknowledgement {.center}
 
@@ -39,33 +18,24 @@ After this lecture, you will be able to:
 ## Course information
 
 - **Course:** CH E 318 – Mass Transfer
-- **Term:** Winter 2026
-- **Lectures:** Mon, Wed, Fri
-- **Time:** 10:00 – 10:50
-- **Location:** MEC 3-1
+- **Term:** Winter 2027
+- **Lectures:** to be announced
+- **Time:** to be announced
+- **Location:** to be announced
 
 ## Meet the instructor
 
-- **Office**: DICE 12-245
-
-- **Email**: tian.tian@ualberta.ca
-
-- **Office hour**: by appointment (will send survey in Canvas)
-  - _Updated:_ office hour will now be Wednesday 11:15 - 12:15 at DICE 12-245
-
-- I joined CME in 2025. CHE 318 is my first course at UofA
-- Research fields: machine learning, multiscale materials simulations, computational tools
+- **Instructor**: Zhiwei Peng, Assistant Professor, Chemical and Materials Engineering
+- **Office**: to be announced
+- **Office hours**: to be announced
+- Research fields: soft and active matter, fluid mechanics, transport phenomena
 - Let’s enjoy learning together!
 
 ## TAs & seminar sessions
 
-- **Teaching Assistants**
-  - Ethan Lockwood — elockwoo@ualberta.ca
-  - Prince (Nkenna) Ezeano — ezeano@ualberta.ca
+- **Teaching Assistants:** to be announced
 
-- **Seminar (Lab) Session**
-  - **Time:** Tuesday 15:30 – 17:20
-  - **Location:** MEC 4-3
+- **Seminar (Lab) Session:** to be announced
 
 - **What seminars are for**
   - Problem-solving practice
@@ -73,19 +43,8 @@ After this lecture, you will be able to:
   - Concept clarification and Q&A
   
 ## Course grading
-- **Assignments:** 25%
-  - 8 total (best 7 counted)
-  - Deadlines to be posted on Canvas.
 
-- **Midterm Exam:** 30%
-  - In class (**50 min**), closed book
-  - Time to be determined by end of January 2026
-
-- **Final Exam:** 45%
-  - In person
-  - Scheduled **Apr 15, 2026 · 8:30 a.m.**
-
-_Details please see the [course syllabus](../../syllabus/assets/CHE318-winter-2026-course-syllabus.pdf)_
+The grading scheme and exam dates will be posted with the course syllabus.
 
 ## Textbook
 
@@ -93,13 +52,7 @@ Our primary textbook for this course is:
 
 -  **Christie J. Geankoplis.** _Transport Processes and Separation Process Principles (Includes Unit Operations), 4th Edition_
 
-<div style="width: 50%; text-align: center;">
-  <img
-    src="public/300w.jpeg"
-    alt="Geankoplis 4th Edition Textbook Cover"
-    style="width: 300px; height: auto; display: block; margin: 0 auto;"
-  />
-</div>
+![](./L01/300w.jpeg){fig-alt="Geankoplis 4th edition textbook cover" width="300px"}
   
 ## What do mass transfer study (1)?
 
@@ -108,17 +61,7 @@ $$
 J = -D \nabla C
 $$
 
-<div style="width: 100%;">
-  <img
-    src="public/scent-diffuser.jpg"
-    style="
-      width: 100%;
-      max-height: 80vh;
-      object-fit: cover;
-      display: block;
-    "
-  />
-</div>
+![](./L01/scent-diffuser.jpg){fig-alt="Scent diffuser" width="55%"}
 
 ## What do mass transfer study (2)?
 
@@ -127,17 +70,7 @@ $$
 N_{A} = D_{A} \dfrac{C_{A,1} - C_{A,2}}{\delta}
 $$
 
-<div style="width: 100%;">
-  <img
-    src="public/gas-exchange.png"
-    style="
-      width: 100%;
-      max-height: 80vh;
-      object-fit: cover;
-      display: block;
-    "
-  />
-</div>
+![](./L01/gas-exchange.png){fig-alt="Gas exchange across a thin membrane" width="55%"}
 
 ## What do mass transfer study (3)?
 
@@ -147,17 +80,7 @@ $$
 N_{A} = K_y (y_{AG} - y_{A}^*)
 $$
 
-<div style="width: 100%;">
-  <img
-    src="public/packed-tower.png"
-    style="
-      width: 100%;
-      max-height: 80vh;
-      object-fit: cover;
-      display: block;
-    "
-  />
-</div>
+![](./L01/packed-tower.png){fig-alt="Packed tower" width="55%"}
 
 ## What do mass transfer study (4)?
 
@@ -199,7 +122,7 @@ We will only deal with **SI units** in this course!
   - For ideal gas: $x_A = \dfrac{p_A}{p_T}$ (partial pressure of A and total pressure, respectively)
 
 - Molar ratio (for a binary mixture): $Y_A = \dfrac{x_A}{x_B} = \dfrac{x_A}{1 - x_A}$
-  - Molar ratio $Y_A$ is less commonly used, unless for absorption tower in [Lecture 23](../L23)
+  - Molar ratio $Y_A$ is less commonly used, unless for absorption tower in Lecture 23
     
 	
 ## Basic quantities and their units in mass transfer (2)
@@ -215,17 +138,7 @@ We will only deal with **SI units** in this course!
 
 ## Introduction to molecular transport equations (1)
 
-<div style="width: 80%;">
-  <img
-    src="public/geankoplis-2_3_1-fig.png"
-    style="
-      width: 100%;
-      max-height: 80vh;
-      object-fit: cover;
-      display: block;
-    "
-  />
-</div>
+![](./L01/geankoplis-2_3_1-fig.png){fig-alt="Transport of a property through a control volume" width="80%"}
 ^[*Geankoplis 4ed, eq 2.3-1*]
 
 $$
@@ -337,7 +250,7 @@ This is the **governing equation** for all steady-state mass transfer in the fol
 
 <div style="width: 100%; text-align: center;">
   <img
-    src="https://quickchart.io/qr?text=https://gemini.google.com/gem/f2d47200f0bf&size=150"
+    src="./L01/ai-helper-qr.svg"
     alt="QR Code for AI Helper"
     style="width: 150px; height: 150px; display: block; margin: 0 auto;"
   />
