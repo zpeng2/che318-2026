@@ -6,11 +6,11 @@ main.content { max-width: 960px; margin-inline: auto; }
 #title-block-header .subtitle { color: var(--muted); }
 main a { color: var(--green); }
 
-.course-info { border-block: 1px solid var(--rule); padding-block: 1rem; }
+.course-info { border-block: 1px solid var(--rule); padding-block: 1rem; margin-bottom: 2rem; }
 .course-info p { margin: 0 0 0.35rem; }
 .course-info p:last-child { margin: 0; }
 
-main h2 { margin-top: 2rem; border-bottom: 0; }
+#lectures > h2 { margin-top: 0; border-bottom: 0; }
 
 .lectures { width: 100%; border-collapse: collapse; }
 .lectures th { color: var(--muted); font-weight: 600; font-size: 0.875rem; text-align: left; }
