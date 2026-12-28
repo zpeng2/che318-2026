@@ -20,9 +20,7 @@ $$
   - $N_B = 0$
   - $N_A(1 - x_A) = -c_T D_{AB}\dfrac{d x_A}{dz}$
   - Usually in log-mean pressure form
-  - $N_A = \dfrac{D_{AB}}{RT(z_2-z_1)}
-  \dfrac{p_T}{p_{Bm}} \left(p_{A1} - p_{A2}\right)
-$
+  - $N_A = \dfrac{D_{AB}}{RT(z_2-z_1)} \dfrac{p_T}{p_{Bm}} \left(p_{A1} - p_{A2}\right)$
 :::
 :::
 
