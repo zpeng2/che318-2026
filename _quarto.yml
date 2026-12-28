@@ -1,8 +1,13 @@
 project:
   type: website
   output-dir: _site
+  # Lectures still under lectures/ are not combined into weeks yet, so they are not published.
+  render:
+    - index.qmd
+    - scripts.qmd
+    - "weeks/*/index.qmd"
   resources:
-    - "lectures/*/live-notes.pdf"
+    - "weeks/*/live-notes.pdf"
   preview:
     port: 7777
   post-render: 
@@ -14,7 +19,7 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: Lectures
+        text: Course materials
       - href: scripts.qmd
         text: Interactive demos
 

@@ -1,25 +1,4 @@
----
-title: "CHE 318 Lecture 02"
-subtitle: "Molecular Diffusion in Gases: Diffusive + Convective Mass Transport"
-author: "Dr. Tian Tian"
-date: "2026-01-07"
-format:
-  html: {}
-  revealjs:
-    output-file: slides.html
-  pdf:
-    output-file: L02.pdf
----
-
-::: {.content-visible when-format="html" unless-format="revealjs"}
-
-::: {.callout-note}
-- Slides 👉  [Open presentation🗒️](./slides.html)
-- PDF version of course note  👉 [Open in pdf](./L02.pdf)
-- Handwritten notes 👉 [Open in pdf](./public/L02_annotated.pdf)
-:::
-
-:::
+# Lecture 2: Molecular Diffusion in Gases: Diffusive + Convective Mass Transport
 
 ## Recap
 
@@ -65,7 +44,7 @@ $$
 
 ::: {.columns}
 ::: {.column width="20%"}
-![*Adolf Fick (1829 - 1901), German physiologist*](./public/500px-Adolf_Fick_8bit_korr_klein1.jpg){fig-alt="Adolf Fick"}
+![*Adolf Fick (1829 - 1901), German physiologist*](./L02/500px-Adolf_Fick_8bit_korr_klein1.jpg){fig-alt="Adolf Fick"}
 
 :::
 
@@ -88,7 +67,7 @@ $$
 ::: {.column width="40%"}
 
 ::: {.content-visible when-format="html"}
-![*Diffusion and Brownian motion of molecules, adapted from Wikipedia*](./public/DiffusionMicroMacro.gif){width="95%"}
+![*Diffusion and Brownian motion of molecules, adapted from Wikipedia*](./L02/DiffusionMicroMacro.gif){width="95%"}
 :::
 
 :::

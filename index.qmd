@@ -23,52 +23,44 @@ format:
 **[Interactive demos](scripts.qmd)**
 :::
 
-## Lectures
+## Weekly materials {#weeks}
 
 ```{python}
 #| echo: false
 #| output: asis
 
-# One row per lecture, read from the front matter of lectures/Lxx/index.qmd.
-# Live notes: save the file as lectures/Lxx/live-notes.pdf and its link appears.
-from datetime import date
+# Topics and dates come from weeks.yml; links appear when the files exist.
 from html import escape
 from pathlib import Path
 
 import yaml
 
-TERM_START = date(2027, 1, 1)  # earlier dates are left over from a past term
 
-
-def link(url, text, label):
-    return f'<a href="{url}" aria-label="{text}, {label}">{text}</a>'
+def cell(exists, url, text, week, pending):
+    if not exists:
+        return f'<td><span class="pending">{pending}</span></td>'
+    return f'<td><a href="{url}" aria-label="{text}, week {week}">{text}</a></td>'
 
 
 rows = []
-for source in sorted(Path("lectures").glob("L*/index.qmd")):
-    folder = source.parent
-    meta = yaml.safe_load(source.read_text(encoding="utf-8").split("---")[1])
-    day = date.fromisoformat(str(meta["date"]))
-    when = f"{day:%b} {day.day}" if day >= TERM_START else "Date TBA"
-    number = meta["title"].split("Lecture")[-1].strip().lstrip("0")
-    label = f"Lecture {number}"
-    topic = escape(meta["subtitle"].replace(" -- ", ": "))
+for entry in yaml.safe_load(Path("weeks.yml").read_text(encoding="utf-8")):
+    week = entry["week"]
+    folder = Path(f"weeks/W{week:02}")
+    posted = (folder / "index.qmd").exists()
     live = folder / "live-notes.pdf"
-    live_cell = (
-        link(live.as_posix(), "Live notes", label)
-        if live.exists()
-        else '<span class="pending">After class</span>'
-    )
-    rows.append(
-        f'<tr><td class="num">{escape(number)}</td><td class="date">{when}</td>'
-        f'<td class="topic">{topic}</td>'
-        f'<td>{link(f"{folder.as_posix()}/slides.html", "Slides", label)}</td>'
-        f'<td>{link(f"{folder.as_posix()}/{folder.name}.pdf", "PDF", label)}</td>'
-        f"<td>{live_cell}</td></tr>"
-    )
+    dates = "Dates TBA" if entry["dates"] == "TBA" else escape(entry["dates"])
+    cells = f'<td class="num">Week {week}</td><td class="date">{dates}</td>'
+    cells += f'<td class="topic">{escape(entry["topic"])}</td>'
+    if posted:
+        cells += cell(True, f"{folder.as_posix()}/slides.html", "Slides", week, "")
+        cells += cell(True, f"{folder.as_posix()}/{folder.name}.pdf", "PDF", week, "")
+        cells += cell(live.exists(), live.as_posix(), "Live notes", week, "After class")
+    else:
+        cells += '<td colspan="3"><span class="pending">Not posted yet</span></td>'
+    rows.append(f"<tr>{cells}</tr>")
 
 print("```{=html}")
-print('<table class="lectures"><thead><tr><th>#</th><th>Date</th><th>Topic</th>')
+print('<table class="weeks"><thead><tr><th>Week</th><th>Dates</th><th>Topics</th>')
 print("<th>Slides</th><th>PDF</th><th>Live notes</th></tr></thead><tbody>")
 print("\n".join(rows))
 print("</tbody></table>")

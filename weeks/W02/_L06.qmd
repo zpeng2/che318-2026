@@ -1,25 +1,4 @@
----
-title: "CHE 318 Lecture 06"
-subtitle: "Steady State Mass Transfer -- Other Geometries"
-author: "Dr. Tian Tian"
-date: "2026-01-16"
-format:
-  html: {}
-  revealjs:
-    output-file: slides.html
-  pdf:
-    output-file: L06.pdf
----
-
-::: {.content-visible when-format="html" unless-format="revealjs"}
-
-::: {.callout-note}
-- Slides 👉  [Open presentation🗒️](./slides.html)
-- PDF version of course note  👉 [Open in pdf](./L06.pdf)
-- Handwritten notes 👉 [Open in pdf](./public/L06_annotated.pdf)
-:::
-
-:::
+# Lecture 6: Steady State Mass Transfer: Other Geometries
 
 ## Recap
 
@@ -47,7 +26,7 @@ After this lecture, you will be able to:
 - **Apply** pseudo-steady-state analysis to diffusion problems in variable-area systems.
 - **Calculate** diffusivities from evaporation-based experiments.
 
-# Examples for Diffusion in Liquid and Solid
+## Examples for Diffusion in Liquid and Solid {.center}
 
 ## Example 1: gas diffusion through liquid film
 
@@ -68,16 +47,16 @@ b. Calculate the flux $N_B$. Explain.
 
 ## Example 1: solutions
 
-See [handwritten notes](./public/L06_annotated.pdf) for step-by-step solutions.
+See the live notes from class for step-by-step solutions.
 
 :::{.callout-tip}
 1. Determine the type of system if water-organic layer is inpenetratable (answer question b first)
-2. Refere to [Lecture 1](../L01) for conversion between wt%, molar fraction and concentration.
+2. Refere to [Lecture 1](../W01/slides.html) for conversion between wt%, molar fraction and concentration.
 :::
 
 Answer:
 
-a. $N_A = 1.52\times{}10^{6}\ \text{kg mol}\cdot\text{m}^{-2}\cdot\text{s}^{-1}$
+a. $N_A = 1.52\times{}10^{-6}\ \text{kg mol}\cdot\text{m}^{-2}\cdot\text{s}^{-1}$
 b. $N_B=0$ (diffusion through stagnant film)
 
 ## Example 2: diffusion through solid film (solubility)
@@ -119,7 +98,7 @@ a. The diffusivity $D_{AB}$ from the permeability $P_M$ and solubility $S$,
 and compare with the value in the table.
 b. The flux $N_A$ of H2 at steady state.
 
-![](./public/perm-table.png){width="60%"}
+![](./L06/perm-table.png){width="60%"}
 
 ## Example 3: solution
 
@@ -128,7 +107,7 @@ Answer:
 a. Use $D_{AB} = P_M / S$ (note the unit)
 b. $N_A = 1.144\times{}10^{-10}\ \text{kg mol}\cdot\text{m}^{-2}\cdot\text{s}^{-1}$
 
-# Solving Diffusion Through Varying Area
+## Solving Diffusion Through Varying Area {.center}
 
 ## Diffusion through varying cross-sectional area
 
@@ -155,7 +134,7 @@ At steady state:
 
 ## Applications of variable-area diffusion
 
-![](./public/vary-area.png){width="75%"}
+![](./L06/vary-area.png){width="75%"}
 
 :::{.columns}
 :::{.column width="50%"}

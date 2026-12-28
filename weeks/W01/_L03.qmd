@@ -1,25 +1,4 @@
----
-title: "CHE 318 Lecture 03"
-subtitle: "Molecular Diffusion in Gases: General Solutions"
-author: "Dr. Tian Tian"
-date: "2026-01-09"
-format:
-  html: {}
-  revealjs:
-    output-file: slides.html
-  pdf:
-    output-file: L03.pdf
----
-
-::: {.content-visible when-format="html" unless-format="revealjs"}
-
-::: {.callout-note}
-- Slides 👉  [Open presentation🗒️](./slides.html)
-- PDF version of course note  👉 [Open in pdf](./L03.pdf)
-- Handwritten notes 👉 [Open in pdf](./public/L03_annotated.pdf)
-:::
-
-:::
+# Lecture 3: Molecular Diffusion in Gases: General Solutions
 
 ## Recap
 
@@ -51,9 +30,7 @@ $
 
 ## Office hour
 
-- Wednesday 11:15 - 12:15
-- DICE 12-245
-- Can take place in other meeting rooms if many people are attending
+- Time and location to be announced
 - Please use seminar time wisely for assignment questions!
 
 ## Learning outcomes {.center}
@@ -129,7 +106,6 @@ We can gather all $N_A / (N_A + N_B)$ in the R.H.S since it's a constant
 \boxed{
 N_A = \frac{ c_T D_{AB}}{(z_2 - z_1)}
 \left(\frac{N_A}{N_A + N_B}\right)
-\%
 \ln\!\left[
 \dfrac{\frac{N_A}{N_A + N_B} - x_{A2}}
 {\frac{N_A}{N_A + N_B} - x_{A1}}
@@ -445,7 +421,7 @@ We can extract $D_{AB}$ using the slope of the plot!
 
 ## Some typical diffusivity measurements
 
-![](public/geankoplis-gas-diff.png){width=700}
+![](./L03/geankoplis-gas-diff.png){width=700}
 ^[Geankoplis Table 6.2-1]
 
 
