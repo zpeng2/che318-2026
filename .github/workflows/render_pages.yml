@@ -28,11 +28,11 @@ jobs:
           python-version: 3.13
       - name: Setup marimo packages
         run: |
-          pip install marimo jupyter scipy numpy matplotlib
+          pip install marimo uv jupyter scipy numpy matplotlib
       - name: Setup quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
-          # Newer versions (1.11.10) fail on math that spans two lines in a list
+          # Version the site is tested with; an untested newer one broke the build
           version: 1.8.27
           tinytex: true
       - name: Install chromium in quarto
